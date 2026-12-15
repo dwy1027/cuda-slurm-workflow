@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=GPU
+#SBATCH -N 1 # number of nodes
+#SBATCH -n 1 # number of cores
+#SBATCH --partition=cuda-ext.q
+##SBATCH --partition=cuda-int.q
+##Queue “cuda-int” contains two GPU nodes (aolin-gpu-2 and aolin-gpu-4) with 3 GPUs: 1 x RTX3080, 1 x GTX1080Ti, 1 x GTX1080 - accessible from the PCs from inside the laboratory
+##Queue “cuda-ext” contains two GPU nodes (aolin-gpu-1 and aolin-gpu-3) with 3 GPUs: 1 x RTX3080, 1 x RTX2070, 1 x GTX1080Ti - accessible remotely
+#SBATCH --gres=gpu:GeForceRTX3080:1
+
+module add cuda/11.2
+module load nvhpc/21.2
+
+echo -------------------------------------------CUDA
+echo -e "\nCompilation CUDA\n"
+nvcc -o myCUDA myCUDA.cu
+
+echo -e "\nExecution CUDA\n"
+nsys nvprof --print-gpu-trace ./myCUDA
+
