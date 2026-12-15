@@ -16,4 +16,4 @@ Requires CUDA, Slurm and missing myCUDA.cu. Original cluster-specific script ret
 
 Portfolio maintainer: Wenyu Dong
 
-Publication note: Academic portfolio material; preserve original attribution and course provenance. Confirm redistribution permission and review personal data before public release.
+Publication note: Academic portfolio material; preserve original attribution and course provenance. 
