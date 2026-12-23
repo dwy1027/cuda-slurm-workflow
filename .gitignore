@@ -1,8 +1,30 @@
+# CUDA / C compiler output
 *.o
-*.elf
-*.bin
+*.obj
+*.i
+*.ii
+*.ptx
+*.cubin
+*.fatbin
+*.gpu
+myCUDA
+a.out
 *.out
+*.exe
+
+# NVIDIA profiler reports
+*.nsys-rep
+*.qdrep
+*.sqlite
+*.nvvp
+
+# Slurm job logs
+slurm-*.out
 *.log
+
+# Local environment and editor files
 .env
-.metadata/
-build/
+.DS_Store
+*~
+.vscode/
+.idea/
